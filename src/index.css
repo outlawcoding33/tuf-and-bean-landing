@@ -1,0 +1,107 @@
+@import 'tailwindcss';
+
+@font-face { font-family: 'Tuf Serif'; src: url('/fonts/serif-latin.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0000-02FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Tuf Serif'; src: url('/fonts/serif-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Tuf Serif'; src: url('/fonts/serif-armenian.woff2') format('woff2'); font-weight: 100 900; font-stretch: 62.5% 100%; font-display: swap; unicode-range: U+0530-058F, U+FB13-FB17; }
+@font-face { font-family: 'Tuf Sans'; src: url('/fonts/sans-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0000-02FF, U+2000-206F, U+20AC, U+2122; }
+@font-face { font-family: 'Tuf Sans'; src: url('/fonts/sans-cyrillic.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116; }
+@font-face { font-family: 'Tuf Sans'; src: url('/fonts/sans-armenian.woff2') format('woff2'); font-weight: 100 900; font-display: swap; unicode-range: U+0530-058F, U+FB13-FB17; }
+
+/* Design tokens. Every color on the page comes from here. */
+:root {
+  color-scheme: light;
+  --page: #fcefe8;
+  --surface: #fffaf7;
+  --ink: #2a1d1b;
+  --muted: #6d4d45;
+  --line: #e4c3b5;
+  --accent: #8c1c34;
+  --accent-ink: #ffffff;
+  --stone-1: #e6ae97;
+  --stone-2: #e0a189;
+  --stone-3: #eab8a3;
+  --stone-4: #dd9d82;
+  --joint: #c98d76;
+  --pore: #a9634c;
+  --arch-1: #f3cdbc;
+  --arch-2: #ecbfab;
+  --room: #6a3b30;
+  --room-deep: #4b2822;
+  --glow: 0.25;
+  --basalt: #2a1d1b;
+  --basalt-ink: #fbe9e0;
+  --basalt-muted: #d3b0a3;
+  --ochre: #e79a5a;
+  --coffee: #4a2519;
+}
+
+.dark {
+  color-scheme: dark;
+  --page: #1c1312;
+  --surface: #291c1a;
+  --ink: #fbe9e0;
+  --muted: #cfaa9d;
+  --line: #4b332d;
+  --accent: #f4b06a;
+  --accent-ink: #2a1510;
+  --stone-1: #46302b;
+  --stone-2: #402b26;
+  --stone-3: #4d3630;
+  --stone-4: #3b2723;
+  --joint: #2b1c19;
+  --pore: #251715;
+  --arch-1: #6b4a40;
+  --arch-2: #5d3f37;
+  --room: #a8622f;
+  --room-deep: #6f3a1f;
+  --glow: 0.85;
+  --basalt: #120b0a;
+  --ochre: #c9783b;
+  --coffee: #7d452c;
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-basalt: var(--basalt);
+  --color-basalt-ink: var(--basalt-ink);
+  --color-basalt-muted: var(--basalt-muted);
+  --color-ochre: var(--ochre);
+  --font-sans: 'Tuf Sans', system-ui, sans-serif;
+  --font-serif: 'Tuf Serif', Georgia, serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { background: var(--page); color: var(--ink); font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { font-family: var(--font-serif); font-stretch: 75%; font-weight: 800; line-height: 1.06; text-wrap: balance; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .on-dark :focus-visible { outline-color: var(--ochre); }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 77rem;
+  margin-inline: auto;
+  padding-inline: clamp(1rem, 4vw, 2.5rem);
+}
+
+.steam path { animation: steam 4s ease-in-out infinite; }
+.steam path:nth-child(2) { animation-delay: -1.3s; }
+.steam path:nth-child(3) { animation-delay: -2.6s; }
+.glow { opacity: var(--glow); transition: opacity 0.8s; }
+@keyframes steam {
+  0%, 100% { opacity: 0.25; transform: translateY(5px); }
+  50% { opacity: 0.8; transform: translateY(-5px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
